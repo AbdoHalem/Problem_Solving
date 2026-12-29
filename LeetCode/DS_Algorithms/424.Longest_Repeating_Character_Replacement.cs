@@ -1,3 +1,31 @@
+// First Approach: using Hash table
+public class Solution {
+    public int CharacterReplacement(string s, int k) {
+        int left = 0, operations = 0;
+        Dictionary<char, int> freqDict = new Dictionary<char, int>(s.Length); 
+        int maxLength = 0, maxFreq = 0;
+
+        for(int right = 0; right < s.Length; right++){
+            if(freqDict.ContainsKey(s[right])){
+                freqDict[s[right]]++;
+            }
+            else{
+                freqDict[s[right]] = 1;
+            }
+            if(maxFreq < freqDict[s[right]])
+                maxFreq = freqDict[s[right]];
+            
+            while((right - left + 1) - maxFreq > k){
+                freqDict[s[left++]]--;
+            }
+            maxLength = Math.Max(maxLength, right - left + 1);
+        }
+        return maxLength;
+    }
+}
+
+
+// Second approach (optimal approach): using frequency array
 public class Solution {
     public int CharacterReplacement(string s, int k) {
         int maxLength = 0;

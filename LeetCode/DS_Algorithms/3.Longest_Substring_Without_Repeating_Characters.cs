@@ -1,3 +1,27 @@
+// First Approach: using HashSet<char> to prevent duplication
+public class Solution {
+    public int LengthOfLongestSubstring(string s) {
+        int left = 0, right = 0;    // Sliding window approach
+        HashSet<char> uniqueSubStr = new HashSet<char>(s.Length);
+        int maxLength = 0;
+
+        for(int i = 0; i < s.Length; i++){
+            if(uniqueSubStr.Add(s[i]) == true){    // Not exists => add it
+                right++;
+            }
+            else{
+                while(s[i] != s[left]){
+                    uniqueSubStr.Remove(s[left++]);
+                }
+                left++;
+            }
+            maxLength = Math.Max(maxLength, uniqueSubStr.Count);
+        }
+        return maxLength;
+    }
+}
+
+// Second approach(Best Optimal approach): using array[128]
 public class Solution {
     public int LengthOfLongestSubstring(string s) {
         int longestSub = 0;
